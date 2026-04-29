@@ -36,10 +36,26 @@ namespace SuperJared.Application.Services
                 throw new ArgumentException("Todos los campos son obligatorios.");
             }
 
+            if (producto.Precio <= 0)
+            {
+                throw new ArgumentException("El precio debe ser mayor a 0.");
+            }
+            var subcategoriaexistente = await _repository.SubCategoriaExistente(producto.IdSubCategoria);
+            if (!subcategoriaexistente)
+            {
+                throw new ArgumentException("No existe la subcategoria indicada.");
+            }
+
             var existe = await _repository.NombreExistente(producto.Nombre);
             if (existe)
             {
                 throw new InvalidOperationException("Ya existe un producto con ese nombre");
+            }
+
+            var estadoexistente = await _repository.EstadoValido(producto.IdEstado);
+            if (!estadoexistente)
+            {
+                throw new ArgumentException("No se puede asignar un estado inexistente.");
             }
 
             return await _repository.CrearProductos(producto);

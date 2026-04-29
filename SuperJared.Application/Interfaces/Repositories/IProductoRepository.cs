@@ -12,5 +12,7 @@ namespace SuperJared.Application.Interfaces.Repositories
         Task<List<ProductoDto>> ObtenerProductos();
         Task<ProductoDto> CrearProductos(ProductoDto producto);
         Task<bool> NombreExistente(string nombre);
+        Task<bool> SubCategoriaExistente(int id);
+        Task<bool> EstadoValido(int id);
     }
 }

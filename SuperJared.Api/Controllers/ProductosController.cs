@@ -5,7 +5,7 @@ using SuperJared.Application.Interfaces.Services;
 namespace SuperJared.Api.Controllers
 {
     [ApiController]
-    [Route("api/{controller}")]
+    [Route("api/[controller]")]
     public class ProductosController : ControllerBase
     {
         private readonly IProductoService _service;

@@ -16,6 +16,7 @@ namespace SuperJared.Application.DTOs
         public string Marca { get; set; }
         public string Peso { get; set; }
         public decimal Precio { get; set; }
-        public string Estado { get; set; }
+        public int IdSubCategoria { get; set; }
+        public int IdEstado { get; set; }
     }
 }
