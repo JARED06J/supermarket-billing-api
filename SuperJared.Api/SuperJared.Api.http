@@ -1,0 +1,6 @@
+@SuperJared.Api_HostAddress = http://localhost:5023
+
+GET {{SuperJared.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
